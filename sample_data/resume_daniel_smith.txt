@@ -1,0 +1,17 @@
+Name: Daniel Smith
+Email: daniel.smith@example.com
+Phone: +1-202-555-0134
+
+Summary:
+Business Analyst with experience in reporting, stakeholder communication, and dashboard development.
+
+Skills:
+Excel, Tableau, Power BI, SQL, requirements gathering, process improvement
+
+Experience:
+- Created executive dashboards and KPI tracking reports.
+- Partnered with operations teams to optimize workflows.
+- Produced business documentation and process maps.
+
+Education:
+B.B.A. in Business Analytics

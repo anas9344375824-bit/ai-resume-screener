@@ -1,0 +1,17 @@
+Name: Alice Johnson
+Email: alice.johnson@example.com
+Phone: +1-202-555-0131
+
+Summary:
+Data Scientist with 4 years of experience building machine learning models for customer churn prediction and recommendation systems.
+
+Skills:
+Python, pandas, scikit-learn, SQL, A/B testing, NLP, FastAPI, Git, Docker
+
+Experience:
+- Built a churn prediction model using gradient boosting and improved retention by 11%.
+- Created an NLP pipeline for resume and job description matching using TF-IDF and cosine similarity.
+- Deployed ML APIs with FastAPI and Docker on cloud infrastructure.
+
+Education:
+B.S. in Computer Science

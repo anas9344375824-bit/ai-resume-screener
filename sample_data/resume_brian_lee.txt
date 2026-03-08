@@ -1,0 +1,17 @@
+Name: Brian Lee
+Email: brian.lee@example.com
+Phone: +1-202-555-0132
+
+Summary:
+Backend Engineer focused on high-scale APIs and distributed systems.
+
+Skills:
+Java, Spring Boot, Redis, PostgreSQL, Kubernetes, AWS, CI/CD
+
+Experience:
+- Designed and maintained microservices for payments and fraud detection.
+- Improved API latency by 25% with database query optimization.
+- Led migration from monolith to containerized services.
+
+Education:
+B.E. in Information Technology

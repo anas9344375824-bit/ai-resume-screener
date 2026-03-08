@@ -1,0 +1,17 @@
+Name: Carla Mendes
+Email: carla.mendes@example.com
+Phone: +1-202-555-0133
+
+Summary:
+Machine Learning Engineer with 5 years of experience in production ML systems and model monitoring.
+
+Skills:
+Python, scikit-learn, TensorFlow, pandas, feature engineering, model deployment, FastAPI, MLflow
+
+Experience:
+- Implemented recommendation models and improved click-through-rate by 9%.
+- Built automated feature pipelines and model retraining workflows.
+- Developed REST APIs for model scoring and candidate ranking.
+
+Education:
+M.S. in Data Science

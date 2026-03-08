@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Resume Screening System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&family=Sora:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">Machine Learning API</p>
+      <h1>AI Resume Screening</h1>
+      <p class="subtitle">Upload resumes, paste a job description, and rank candidates using TF-IDF + cosine similarity.</p>
+    </header>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>1. Upload Resumes</h2>
+        <p class="hint">Supported formats: PDF and TXT</p>
+        <label for="resumeFiles" class="file-label">Choose Resume Files</label>
+        <input id="resumeFiles" class="file-input" type="file" accept=".txt,.pdf" multiple>
+        <button id="uploadBtn" class="btn btn-primary" type="button">Upload Selected Resumes</button>
+        <p id="uploadStatus" class="status" aria-live="polite"></p>
+        <ul id="uploadedList" class="uploaded-list"></ul>
+      </article>
+
+      <article class="panel">
+        <h2>2. Rank Candidates</h2>
+        <label for="topK" class="label">Top K Candidates</label>
+        <input id="topK" class="input" type="number" min="1" value="3">
+
+        <label for="jobDescription" class="label">Job Description</label>
+        <textarea id="jobDescription" class="textarea" rows="11" placeholder="Paste the job description here..."></textarea>
+
+        <div class="actions">
+          <button id="fillSampleBtn" class="btn btn-secondary" type="button">Use Sample Job Description</button>
+          <button id="rankBtn" class="btn btn-primary" type="button">Rank Candidates</button>
+        </div>
+        <p id="rankStatus" class="status" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="panel results-panel">
+      <div class="results-header">
+        <h2>Ranked Results</h2>
+        <p id="summaryText" class="hint"></p>
+      </div>
+      <div class="table-wrap">
+        <table id="resultsTable" class="results-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Candidate</th>
+              <th>Candidate ID</th>
+              <th>File Name</th>
+              <th>Similarity Score</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr>
+              <td colspan="5" class="empty-state">No ranking results yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

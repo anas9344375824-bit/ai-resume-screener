@@ -1,0 +1,16 @@
+Job Title: Machine Learning Engineer (Resume Screening)
+
+We are looking for a Machine Learning Engineer to build and deploy an AI-powered resume screening API.
+
+Requirements:
+- Strong Python programming skills
+- Hands-on experience with pandas and scikit-learn
+- Experience using TF-IDF and cosine similarity for text matching
+- Ability to build REST APIs with FastAPI
+- Knowledge of model deployment and Docker is a plus
+
+Responsibilities:
+- Parse resume documents and extract text
+- Compare resumes to job descriptions
+- Rank candidates based on similarity score
+- Build maintainable backend services and clean APIs
