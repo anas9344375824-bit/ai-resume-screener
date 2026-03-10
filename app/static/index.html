@@ -1,71 +1,171 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Resume Screening System</title>
+  <title>AI Resume Screening</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&family=Sora:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <div class="bg-shape bg-shape-a"></div>
-  <div class="bg-shape bg-shape-b"></div>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="bg-grid"></div>
 
-  <main class="app-shell">
-    <header class="hero">
-      <p class="eyebrow">Machine Learning API</p>
-      <h1>AI Resume Screening</h1>
-      <p class="subtitle">Upload resumes, paste a job description, and rank candidates using TF-IDF + cosine similarity.</p>
+  <main class="dashboard">
+    <header class="card header" style="--delay: 0.05s;">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" role="img" aria-label="AI icon">
+            <path d="M16.5 10.5c-3.3 0-6 2.7-6 6v15c0 3.3 2.7 6 6 6h5.5v-5.5h-2.5c-2 0-3.5-1.6-3.5-3.5v-13c0-2 1.6-3.5 3.5-3.5H24V8.5h-7.5z" fill="currentColor"/>
+            <path d="M31.5 10.5c3.3 0 6 2.7 6 6v15c0 3.3-2.7 6-6 6H26v-5.5h2.5c2 0 3.5-1.6 3.5-3.5v-13c0-2-1.6-3.5-3.5-3.5H24V8.5h7.5z" fill="currentColor"/>
+            <circle cx="24" cy="23" r="6" stroke="currentColor" stroke-width="2"/>
+            <circle cx="24" cy="23" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>AI Resume Screening</h1>
+          <p class="subtitle">Upload resumes and rank candidates using AI.</p>
+        </div>
+      </div>
     </header>
 
-    <section class="grid">
-      <article class="panel">
-        <h2>1. Upload Resumes</h2>
-        <p class="hint">Supported formats: PDF and TXT</p>
-        <label for="resumeFiles" class="file-label">Choose Resume Files</label>
-        <input id="resumeFiles" class="file-input" type="file" accept=".txt,.pdf" multiple>
-        <button id="uploadBtn" class="btn btn-primary" type="button">Upload Selected Resumes</button>
+    <section class="cards">
+      <article class="card" style="--delay: 0.12s;">
+        <div class="card-title">
+          <h2>1. Upload Resumes</h2>
+          <p class="muted">Drag files here or browse your device.</p>
+        </div>
+
+        <div id="dropZone" class="dropzone" role="button" tabindex="0" aria-label="Upload resumes">
+          <input id="resumeFiles" class="file-input" type="file" accept=".pdf,.txt" multiple>
+          <div class="dropzone-content">
+            <div class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M8 7l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 14v4a3 3 0 003 3h10a3 3 0 003-3v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="drop-title">Drag & Drop resumes here</p>
+              <p id="dropHint" class="drop-subtitle">or click to browse files</p>
+            </div>
+          </div>
+        </div>
+
+        <button id="uploadBtn" class="btn btn-primary" type="button">Upload Files</button>
         <p id="uploadStatus" class="status" aria-live="polite"></p>
         <ul id="uploadedList" class="uploaded-list"></ul>
       </article>
 
-      <article class="panel">
-        <h2>2. Rank Candidates</h2>
-        <label for="topK" class="label">Top K Candidates</label>
-        <input id="topK" class="input" type="number" min="1" value="3">
-
-        <label for="jobDescription" class="label">Job Description</label>
-        <textarea id="jobDescription" class="textarea" rows="11" placeholder="Paste the job description here..."></textarea>
-
-        <div class="actions">
-          <button id="fillSampleBtn" class="btn btn-secondary" type="button">Use Sample Job Description</button>
-          <button id="rankBtn" class="btn btn-primary" type="button">Rank Candidates</button>
+      <article class="card" style="--delay: 0.18s;">
+        <div class="card-title">
+          <h2>2. Job Description</h2>
+          <p class="muted">Paste the role requirements to start ranking.</p>
         </div>
+        <label class="sr-only" for="jobDescription">Job description</label>
+        <textarea id="jobDescription" class="textarea" rows="10" placeholder="Enter job description..."></textarea>
+        <button id="rankBtn" class="btn btn-primary" type="button">Rank Candidates</button>
         <p id="rankStatus" class="status" aria-live="polite"></p>
       </article>
     </section>
 
-    <section class="panel results-panel">
-      <div class="results-header">
-        <h2>Ranked Results</h2>
-        <p id="summaryText" class="hint"></p>
+    <section class="card results-card" style="--delay: 0.24s;">
+      <div class="card-title results-title">
+        <div>
+          <h2>3. Ranked Results</h2>
+          <p id="summaryText" class="muted">Sample results shown below.</p>
+        </div>
+        <button id="downloadCsvBtn" class="btn btn-secondary" type="button">
+          <span>Download CSV</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M8 10l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
+
       <div class="table-wrap">
-        <table id="resultsTable" class="results-table">
+        <table class="results-table">
           <thead>
             <tr>
               <th>Rank</th>
               <th>Candidate</th>
-              <th>Candidate ID</th>
               <th>File Name</th>
-              <th>Similarity Score</th>
+              <th>Relevancy Score</th>
+              <th>Download</th>
             </tr>
           </thead>
           <tbody id="resultsBody">
             <tr>
-              <td colspan="5" class="empty-state">No ranking results yet.</td>
+              <td><span class="rank-pill">1</span></td>
+              <td>
+                <div class="candidate-cell">
+                  <div class="avatar" style="background: #dbeafe; color: #1d4ed8;">JD</div>
+                  <div>
+                    <div class="candidate-name">John Doe</div>
+                  </div>
+                </div>
+              </td>
+              <td><a class="file-link" href="#" download>john_doe_resume.pdf</a></td>
+              <td><span class="score-pill">92%</span></td>
+              <td>
+                <button class="icon-btn" type="button" aria-label="Download resume">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3v11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M8 10l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">2</span></td>
+              <td>
+                <div class="candidate-cell">
+                  <div class="avatar" style="background: #e0f2fe; color: #0c4a6e;">SS</div>
+                  <div>
+                    <div class="candidate-name">Sara Smith</div>
+                  </div>
+                </div>
+              </td>
+              <td><a class="file-link" href="#" download>sara_smith_resume.pdf</a></td>
+              <td><span class="score-pill">88%</span></td>
+              <td>
+                <button class="icon-btn" type="button" aria-label="Download resume">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3v11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M8 10l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">3</span></td>
+              <td>
+                <div class="candidate-cell">
+                  <div class="avatar" style="background: #ede9fe; color: #4338ca;">ML</div>
+                  <div>
+                    <div class="candidate-name">Michael Lee</div>
+                  </div>
+                </div>
+              </td>
+              <td><a class="file-link" href="#" download>michael_lee_resume.pdf</a></td>
+              <td><span class="score-pill">81%</span></td>
+              <td>
+                <button class="icon-btn" type="button" aria-label="Download resume">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3v11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M8 10l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </td>
             </tr>
           </tbody>
         </table>
